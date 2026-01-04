@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarath Kumar — Portfolio</title>
+  <meta name="description" content="Sarath Kumar — System Administrator & aspiring Cybersecurity Specialist" />
+
+  <!-- Tailwind CDN (for quick prototype). For production, compile with PostCSS for best performance. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Additional small custom styles */
+    :root {
+      --accent: #06b6d4; /* teal-ish */
+      --bg-soft: #0f172a; /* dark-blue */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #020617 0%, #071130 60%);
+      color: #e6eef8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Neon accent glow used sparingly */
+    .glow {
+      text-shadow: 0 6px 20px rgba(6,182,212,0.12);
+    }
+
+    /* Floating card animation */
+    .float {
+      transform-origin: center;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) }
+      50% { transform: translateY(-8px) }
+      100% { transform: translateY(0px) }
+    }
+
+    /* Typing cursor */
+    .typing::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--accent);
+      margin-left: 6px;
+      animation: blink 1s steps(2) infinite;
+      vertical-align:middle;
+    }
+    @keyframes blink { 50% { opacity: 0 } }
+
+    /* Animated skill bar */
+    .skill-bar {
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+    }
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 1.4s cubic-bezier(.2,.9,.2,1);
+      background: linear-gradient(90deg, rgba(6,182,212,1), rgba(59,130,246,0.9));
+    }
+
+    /* small glass card */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    /* reveal helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px) scale(0.99);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* small responsive tweak for profile avatar size */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 9999px;
+      border: 3px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAV -->
+  <nav class="fixed top-4 left-0 right-0 z-50 container mx-auto px-4">
+    <div class="flex items-center justify-between">
+      <a href="#" class="text-white font-semibold text-lg">Sarath<span class="text-teal-400">.</span></a>
+
+      <div class="hidden md:flex gap-4 items-center">
+        <a href="#about" class="text-sm hover:underline">About</a>
+        <a href="#skills" class="text-sm hover:underline">Skills</a>
+        <a href="#projects" class="text-sm hover:underline">Projects</a>
+        <a href="#contact" class="text-sm hover:underline">Contact</a>
+        <a href="SARATHKUMAR.CV.pdf" class="ml-2 inline-flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-teal-400 to-blue-500 text-black rounded-full text-sm shadow-lg" download>
+          Download CV
+        </a>
+      </div>
+
+      <div class="md:hidden">
+        <button id="navToggle" class="p-2 rounded-md glass">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="mt-2 hidden glass p-4 rounded-md">
+      <a class="block py-2" href="#about">About</a>
+      <a class="block py-2" href="#skills">Skills</a>
+      <a class="block py-2" href="#projects">Projects</a>
+      <a class="block py-2" href="#contact">Contact</a>
+      <a class="block py-2 text-sm font-medium bg-gradient-to-r from-teal-400 to-blue-500 text-black px-3 py-2 rounded-full" href="SARATHKUMAR.CV.pdf" download>Download CV</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="container mx-auto px-4 pt-28">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-6">
+        <p class="text-sm text-teal-300 uppercase tracking-wider">System Administrator & Cybersecurity Enthusiast</p>
+
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight glow">
+          Hi — I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-blue-400">Sarath Kumar</span>
+        </h1>
+
+        <p id="typed" class="text-xl text-slate-200 typing"></p>
+
+        <p class="max-w-xl text-slate-300">
+          IT professional with 4+ years of experience in systems administration, server & network maintenance, and a strong transition toward cybersecurity (vulnerability assessment, incident response). Proven operational experience securing both Windows and Linux environments. :contentReference[oaicite:2]{index=2}
+        </p>
+
+        <div class="flex gap-3">
+          <a class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-400 to-blue-500 text-black rounded-full" href="#contact">Get in touch</a>
+          <a class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full" href="#projects">View Projects</a>
+        </div>
+
+        <div class="mt-4 text-sm text-slate-400">
+          <strong>Contact:</strong> +91 9746920498 • sarathkas55@gmail.com. :contentReference[oaicite:3]{index=3}
+        </div>
+      </div>
+
+      <!-- Profile card -->
+      <aside class="glass rounded-2xl p-6 float shadow-xl transform hover:scale-102 transition">
+        <div class="flex items-center gap-4">
+          <img src="https://avatars.dicebear.com/api/identicon/sarath.svg" alt="avatar" class="avatar" />
+          <div>
+            <h3 class="font-semibold text-lg">Sarath Kumar</h3>
+            <div class="text-sm text-slate-300">System Administrator</div>
+            <div class="mt-2 text-xs text-slate-400">Chennai, India</div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-xs uppercase text-slate-400 tracking-wider">Summary</h4>
+          <p class="mt-2 text-sm text-slate-300">
+            Managed enterprise infrastructure, AD, DNS/DHCP, patch & vulnerability remediation, monitoring (SolarWinds) and backups (Veeam). Active interest in ethical hacking and Azure cloud. :contentReference[oaicite:4]{index=4}
+          </p>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-xs uppercase text-slate-400 tracking-wider">Quick Skills</h4>
+          <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <div class="py-1">Active Directory</div>
+            <div class="py-1">Windows & Linux</div>
+            <div class="py-1">Firewall & VPN</div>
+            <div class="py-1">Subnetting</div>
+            <div class="py-1">Veeam & Backups</div>
+            <div class="py-1">Azure Basics</div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+          <a href="SARATHKUMAR.CV.pdf" class="flex-1 inline-flex justify-center items-center gap-2 px-3 py-2 bg-white text-black rounded-full" download>
+            Download CV
+          </a>
+          <a href="#contact" class="px-3 py-2 glass rounded-full">Contact</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="container mx-auto px-4 mt-16">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2 reveal glass p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-2">About me</h2>
+        <p class="text-slate-300">
+          I am a systems professional with hands-on experience in enterprise environments. I have administered Active Directory, GPOs, DNS/DHCP, performed hardware & software troubleshooting, and implemented security hardening for Windows and Linux servers. I enjoy learning cybersecurity through labs, CTFs and tool practice. :contentReference[oaicite:5]{index=5}
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <h4 class="text-xs text-slate-400 uppercase">Education</h4>
+            <p class="text-sm text-slate-300 mt-1">B.Com (IT), M.Com (IT) — Bharathiar University. :contentReference[oaicite:6]{index=6}</p>
+          </div>
+          <div>
+            <h4 class="text-xs text-slate-400 uppercase">Certs & Upskills</h4>
+            <p class="text-sm text-slate-300 mt-1">CCNA/CCNP basics, MCSA/MCSE topics, Kali Linux, Prompt Engineering, n8n automation, Website design. :contentReference[oaicite:7]{index=7}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal glass p-6 rounded-2xl">
+        <h4 class="text-sm text-slate-400 uppercase">Contact</h4>
+        <div class="mt-3 text-slate-300">
+          <div class="font-medium">Sarath Kumar</div>
+          <div class="text-sm">+91 9746920498 • +91 9496363292</div>
+          <div class="text-sm">sarathkas55@gmail.com</div>
+          <div class="text-sm mt-2">No:32 Balaji Nagar, First Street, Korattur, Chennai - 600076</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="container mx-auto px-4 mt-12">
+    <h3 class="text-xl font-semibold mb-4">Skills & Tools</h3>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal glass p-6 rounded-2xl">
+        <h4 class="text-sm text-slate-400 uppercase">Technical</h4>
+        <ul class="mt-3 space-y-3 text-slate-300">
+          <li>Active Directory, GPO, DNS, DHCP</li>
+          <li>Windows Server & Ubuntu/CentOS</li>
+          <li>Network: Subnetting, Routing, VPNs & Firewalls</li>
+          <li>Monitoring: SolarWinds, Net monitoring</li>
+          <li>Backup: Veeam</li>
+        </ul>
+      </div>
+
+      <div class="reveal glass p-6 rounded-2xl">
+        <h4 class="text-sm text-slate-400 uppercase">Proficiency</h4>
+        <div class="mt-4 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">Systems Administration <span id="s1" class="text-sm">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-fill="90"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">Networking <span id="s2" class="text-sm">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-fill="80"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">Security & Pentesting <span id="s3" class="text-sm">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-fill="65"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="container mx-auto px-4 mt-12 pb-12">
+    <h3 class="text-xl font-semibold mb-6">Projects & Work</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Example cards: replace with real links/screenshots -->
+      <article class="reveal glass p-4 rounded-xl">
+        <img src="https://images.unsplash.com/photo-1526378723456-1c7ddf1c7a0b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=cf2b4b8e" alt="" class="rounded-md w-full h-36 object-cover"/>
+        <h4 class="mt-3 font-semibold">Infrastructure Hardening</h4>
+        <p class="text-sm text-slate-300 mt-2">Hardening Windows & Linux servers, group policy enforcement, patch management and firewall rules to reduce attack surface.</p>
+        <div class="mt-3 flex gap-2">
+          <a href="#" class="text-xs px-3 py-1 rounded-full glass">Read</a>
+          <a href="#" class="text-xs px-3 py-1 rounded-full glass">Demo</a>
+        </div>
+      </article>
+
+      <article class="reveal glass p-4 rounded-xl">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b3c5b1d" alt="" class="rounded-md w-full h-36 object-cover"/>
+        <h4 class="mt-3 font-semibold">Network Monitoring Setup</h4>
+        <p class="text-sm text-slate-300 mt-2">SolarWinds configuration and alert tuning for a mid-size environment to reduce false positives and improve MTTR.</p>
+        <div class="mt-3 flex gap-2">
+          <a href="#" class="text-xs px-3 py-1 rounded-full glass">Read</a>
+        </div>
+      </article>
+
+      <article class="reveal glass p-4 rounded-xl">
+        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d7b3f7dbfd9" alt="" class="rounded-md w-full h-36 object-cover"/>
+        <h4 class="mt-3 font-semibold">Automation & Scripting</h4>
+        <p class="text-sm text-slate-300 mt-2">Small automation using n8n and scripts to streamline on-boarding and inventory tasks.</p>
+        <div class="mt-3 flex gap-2">
+          <a href="#" class="text-xs px-3 py-1 rounded-full glass">Read</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container mx-auto px-4 mt-6 pb-20">
+    <div class="glass rounded-2xl p-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal">
+          <h3 class="text-2xl font-semibold">Let's work together</h3>
+          <p class="text-slate-300 mt-2">Available for system administration, security projects, and freelance automation. I respond quickly to messages.</p>
+
+          <div class="mt-6 text-sm text-slate-300 space-y-2">
+            <div><strong>Email:</strong> <a href="mailto:sarathkas55@gmail.com" class="underline">sarathkas55@gmail.com</a></div>
+            <div><strong>Phone:</strong> +91 9746920498 • +91 9496363292</div>
+            <div><strong>Location:</strong> Chennai, India</div>
+          </div>
+        </div>
+
+        <form class="reveal" onsubmit="event.preventDefault(); sendMail();" id="contactForm" autocomplete="off">
+          <div class="grid gap-3">
+            <input id="name" required class="p-3 glass rounded-md" placeholder="Your name" />
+            <input id="email" type="email" required class="p-3 glass rounded-md" placeholder="Your email" />
+            <textarea id="message" required rows="5" class="p-3 glass rounded-md" placeholder="Message..."></textarea>
+            <div class="flex gap-3">
+              <button type="submit" class="flex-1 px-4 py-2 bg-gradient-to-r from-teal-400 to-blue-500 text-black rounded-full">Send message</button>
+              <button type="button" onclick="downloadCV()" class="px-4 py-2 glass rounded-full">Download CV</button>
+            </div>
+            <p id="formStatus" class="text-xs text-teal-200 hidden">Sending...</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container mx-auto px-4 py-8 text-center text-slate-400">
+    © <span id="year"></span> Sarath Kumar • Built with Tailwind & small JS — deploy on GitHub Pages or Vercel.
+  </footer>
+
+  <!-- Scripts: animations & interactions -->
+  <script>
+    // Fill year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Mobile Nav Toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    navToggle?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Typing effect (cycling words)
+    const typed = document.getElementById('typed');
+    const words = ['Systems Admin • Linux & Windows','Vulnerability Assessment • Incident Response','Automation • n8n • Prompt Engineering'];
+    let i = 0, idx = 0, forward = true;
+    function typeLoop(){
+      const word = words[i];
+      if(forward){
+        idx++;
+        if(idx > word.length){ forward = false; setTimeout(typeLoop, 900); return; }
+      } else {
+        idx--;
+        if(idx < 0){ forward = true; i = (i+1) % words.length; setTimeout(typeLoop, 300); return; }
+      }
+      typed.innerText = word.substring(0, idx);
+      setTimeout(typeLoop, forward ? 80 : 35);
+    }
+    typeLoop();
+
+    // Scroll reveal using IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          // once visible, animate skill bars if any inside
+          const fills = e.target.querySelectorAll('.skill-fill');
+          fills.forEach(f => {
+            const pct = f.getAttribute('data-fill') || "70";
+            setTimeout(()=> f.style.width = pct + '%', 140);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(r => observer.observe(r));
+
+    // Trigger skill bars in skill container (in case it's already in view)
+    document.querySelectorAll('.skill-fill').forEach(f => {
+      const pct = f.getAttribute('data-fill') || "60";
+      // will animate when container gets the 'visible' class; keep them 0 initially
+      f.style.width = '0%';
+      f.style.background = ''; // fallback keeps gradient from CSS
+    });
+
+    // Contact form: simple mailto fallback
+    function sendMail(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg) return;
+
+      const subject = encodeURIComponent('Portfolio Contact from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      // Simple mailto fallback (client will open email app)
+      window.location.href = `mailto:sarathkas55@gmail.com?subject=${subject}&body=${body}`;
+      // show temporary message
+      const status = document.getElementById('formStatus');
+      status.classList.remove('hidden');
+      status.innerText = 'Opening your email client...';
+      setTimeout(()=> status.classList.add('hidden'), 2500);
+      document.getElementById('contactForm').reset();
+    }
+
+    function downloadCV(){
+      window.location.href = 'SARATHKUMAR.CV.pdf';
+    }
+
+    // Small accessibility: allow keyboard focus to show outlines
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Tab') document.documentElement.classList.add('tabbed');
+    });
+
+  </script>
+</body>
+</html>
